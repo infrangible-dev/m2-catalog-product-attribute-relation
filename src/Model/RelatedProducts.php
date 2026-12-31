@@ -54,26 +54,23 @@ class RelatedProducts
                 continue;
             }
 
-            $productIds = array_values(
-                array_unique(
-                    array_merge(
-                        $productIds,
-                        $this->productIndex->getProductIds(
-                            $productId,
-                            $storeId,
-                            $rule->attributeId,
-                            $linkedValues,
-                            $limit
-                        )
-                    )
-                )
+            $matchingIds = $this->productIndex->getProductIds(
+                $productId,
+                $storeId,
+                $rule->attributeId,
+                $linkedValues,
+                $limit
             );
+
+            foreach ($matchingIds as $matchingId) {
+                $productIds[ $matchingId ] = $matchingId;
+            }
 
             if (count($productIds) >= $limit) {
                 break;
             }
         }
 
-        return array_slice($productIds, 0, $limit);
+        return array_slice(array_values($productIds), 0, $limit);
     }
 }
