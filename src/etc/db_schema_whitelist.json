@@ -1,0 +1,18 @@
+{
+    "infrangible_product_attribute_relation": {
+        "column": {
+            "relation_id": true,
+            "attribute_id": true,
+            "value": true,
+            "linked_value": true,
+            "store_id": true,
+            "position": true,
+            "active": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "INFRANGIBLE_PRD_ATTR_RELATION_ATTR_ID_EAV_ATTR_ATTR_ID": true,
+            "INFRANGIBLE_PRD_ATTR_RELATION_STORE_ID_STORE_STORE_ID": true
+        }
+    }
+}
