@@ -15,6 +15,7 @@ use Magento\Catalog\Model\Product\Visibility;
 use Magento\Catalog\Model\ResourceModel\Product\CollectionFactory;
 use Magento\Framework\App\ResourceConnection;
 use Magento\Framework\DB\Select;
+use Magento\Framework\DB\Sql\Expression;
 
 /**
  * Finds products by the values of their attributes, in the index that Magento uses for its filters.
@@ -96,8 +97,6 @@ class ProductIndex
         $collection->addStoreFilter($storeId);
         $collection->setVisibility($this->visibility->getVisibleInCatalogIds());
 
-        $connection = $this->resourceConnection->getConnection();
-
         $select = $collection->getSelect();
 
         $select->reset(Select::COLUMNS);
@@ -112,9 +111,11 @@ class ProductIndex
         $select->where('attribute_index.value IN (?)', $values);
         $select->where('e.entity_id <> ?', $productId);
         $select->group('e.entity_id');
-        $select->order([$connection->quoteInto('(e.entity_id > ?) DESC', $productId), 'e.entity_id ASC']);
+        $select->order([new Expression(sprintf('e.entity_id > %d DESC', $productId)), 'e.entity_id ASC']);
         $select->limit($limit);
 
-        return array_map($this->variables->intValue(...), array_values($connection->fetchCol($select)));
+        $productIds = $this->resourceConnection->getConnection()->fetchCol($select);
+
+        return array_map($this->variables->intValue(...), array_values($productIds));
     }
 }
