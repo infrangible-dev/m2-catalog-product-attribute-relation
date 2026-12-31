@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="infrangible_product_attribute_relation" resource="default" engine="innodb" comment="Relations of Products by Attributes">
+        <column xsi:type="int" name="relation_id" unsigned="true" nullable="false" identity="true" comment="Relation ID"/>
+        <column xsi:type="smallint" name="attribute_id" unsigned="true" nullable="false" comment="Attribute ID"/>
+        <column xsi:type="int" name="value" unsigned="true" nullable="true" comment="Value of the Product"/>
+        <column xsi:type="int" name="linked_value" unsigned="true" nullable="true" comment="Value of the Shown Products"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store ID"/>
+        <column xsi:type="int" name="position" unsigned="true" nullable="false" default="0" comment="Position"/>
+        <column xsi:type="boolean" name="active" nullable="false" default="0" comment="Active"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="relation_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="INFRANGIBLE_PRD_ATTR_RELATION_ATTR_ID_EAV_ATTR_ATTR_ID" table="infrangible_product_attribute_relation" column="attribute_id" referenceTable="eav_attribute" referenceColumn="attribute_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="INFRANGIBLE_PRD_ATTR_RELATION_STORE_ID_STORE_STORE_ID" table="infrangible_product_attribute_relation" column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+</schema>
