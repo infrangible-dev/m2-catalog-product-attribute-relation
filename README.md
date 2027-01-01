@@ -49,6 +49,9 @@ Search > Enable EAV Indexer must not be turned off.
 
 The list on the storefront is made for Luma and themes based on it.
 
+For the Hyvä theme:
+[Infrangible Catalog Product List Block Hyvä](https://www.infrangible.dev/modules/catalog-product-list-block-hyva).
+
 ## Installation
 
 ```bash
